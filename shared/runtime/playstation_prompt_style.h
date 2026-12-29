@@ -1,7 +1,6 @@
-/* Physical button indices after remapping. Both the standalone HUD and
-   the inline prompts use the same geometry, independent of font fallback. */
+/* PlayStation face, shoulder and trigger silhouettes shared by inline glyphs and OoT HUD. */
 #pragma once
-static void oot_face_mark(CGContextRef ctx, CGRect disc, int input, CGFloat ink) {
+static void playstation_face_mark(CGContextRef ctx, CGRect disc, int input, CGFloat ink) {
     CGFloat unit = fmin(disc.size.width, disc.size.height) / 100;
     if (unit <= 0) return;
     CGContextSaveGState(ctx);
@@ -36,7 +35,7 @@ static void oot_face_mark(CGContextRef ctx, CGRect disc, int input, CGFloat ink)
 
 /* Draw in a normalized box so the silhouette survives the different
    aspect ratios of a menu glyph and a square ocarina note. */
-static void oot_shoulder_cap(CGContextRef ctx, CGRect cap, BOOL trigger) {
+static void playstation_shoulder_cap(CGContextRef ctx, CGRect cap, BOOL trigger) {
     CGContextSaveGState(ctx);
     CGContextTranslateCTM(ctx, cap.origin.x, cap.origin.y);
     CGContextScaleCTM(ctx, cap.size.width / 100, cap.size.height / 100);
@@ -62,7 +61,7 @@ static void oot_shoulder_cap(CGContextRef ctx, CGRect cap, BOOL trigger) {
     CGContextRestoreGState(ctx);
 }
 
-static void oot_playstation_key(CGContextRef ctx, CGRect cell, int input) {
+static void draw_playstation_key(CGContextRef ctx, CGRect cell, int input) {
     CGFloat cx = CGRectGetMidX(cell), cy = CGRectGetMidY(cell);
     CGFloat side = fmin(cell.size.width, cell.size.height);
     if (side <= 0) return;
@@ -72,7 +71,7 @@ static void oot_playstation_key(CGContextRef ctx, CGRect cell, int input) {
         CGFloat width = fmin(cell.size.width, 1.3 * side);
         CGFloat height = trigger ? side * .93 : width * .63;
         CGRect cap = CGRectMake(cx - width / 2, cy - height / 2, width, height);
-        oot_shoulder_cap(ctx, cap, trigger);
+        playstation_shoulder_cap(ctx, cap, trigger);
         CGRect label = CGRectInset(cap, width * (trigger ? .085 : .05), height * (trigger ? .08 : .005));
         label.origin.y += height * (trigger ? -.065 : .03);
         draw_label(ctx, label, pad_label(PROMPT_PLAYSTATION, input));
@@ -81,6 +80,6 @@ static void oot_playstation_key(CGContextRef ctx, CGRect cell, int input) {
     CGFloat diameter = side * .90;
     CGRect disc = CGRectMake(cx - diameter / 2, cy - diameter / 2, diameter, diameter);
     CGContextFillEllipseInRect(ctx, disc);
-    if (input >= 0 && input < 4) oot_face_mark(ctx, disc, input, 0);
+    if (input >= 0 && input < 4) playstation_face_mark(ctx, disc, input, 0);
     else draw_label(ctx, CGRectInset(disc, diameter * .09, diameter * .09), pad_label(PROMPT_PLAYSTATION, input));
 }

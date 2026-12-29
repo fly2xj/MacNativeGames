@@ -181,7 +181,7 @@ static void oot_pad_controls(CGContextRef c, BOOL ps) {
         oot_pad_disc(c, 0, -2, 32, 0x181615);
         oot_pad_disc(c, 0, 0, 30, 0x71685c);
         oot_pad_disc(c, 0, -1, 27, 0x302c29);
-        if (ps) oot_face_mark(c, CGRectMake(-30, -30, 60, 60), i, .94);
+        if (ps) playstation_face_mark(c, CGRectMake(-30, -30, 60, 60), i, .94);
         else draw_label_color(c, CGRectMake(-24, -24, 48, 48), pad_label(PROMPT_XBOX, i),
                               CGColorGetConstantColor(kCGColorWhite));
         CGContextRestoreGState(c);
